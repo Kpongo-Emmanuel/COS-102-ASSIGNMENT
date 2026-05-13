@@ -14,7 +14,7 @@ class SavingsAccount(Account):
 
 
     def withdraw(self, amount):
-        if 0< amount <= self.withdrawal_limit:
+        if 0< amount <= self.withdrawal_limit and self.__balance >= amount:
             self.__balance -= amount
             print(f'${amount} has been withdrawn from your savings account.\nBalance: ${self.get_balance()}')
             self.withdrawal_limit -= amount
@@ -23,12 +23,13 @@ class SavingsAccount(Account):
             print(f'Withdrawal amount must be greater than $0 and should not exceed the limit of ${self.withdrawal_limit}.')
         elif 0< amount > self.withdrawal_limit:
             print(f'You cannot withdraw ${amount} as your withdrawal limit is ${self.withdrawal_limit}.')
-
+        else:
+            print(f'Insufficient funds to withdraw {amount} from your savings account.')
 print('--- Savings Account ---')
-savings = SavingsAccount("Billy", 100000, 0.05, 100)
+savings = SavingsAccount("Billy", 10000, 0.05, 100)
 print(f'Your current balance is ${savings.get_balance()}')
 savings.apply_interest()
 print(savings.get_balance())
-savings.withdraw(100)
+savings.withdraw()
 savings.withdraw(200)
 savings.apply_interest()
