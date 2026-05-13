@@ -7,7 +7,9 @@ class Account:
     def deposit(self, amount):
         if amount > 0:
             self.__balance += amount
-            print(f'${amount} has been added to your account.\nBalance: {self.get_balance()}')
+            print(f'${amount} has been credited to your account.\nBalance: ${self.get_balance()}')
+        else:
+            print(f'You cannot deposit {amount} to an account.')
     def withdraw(self, amount):
         if amount <= self.__balance:
             self.__balance -= amount
